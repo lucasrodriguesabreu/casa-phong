@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "concurrently -n server,client -c blue,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
     "build": "npm run build -w client",
-    "postinstall": "npm run build -w client",
+    "postinstall": "npm run build -w client && node server/db/migrate.js",
     "start": "node server/src/index.js",
     "db:up": "docker compose up -d mysql",
     "db:down": "docker compose down",
