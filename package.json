@@ -6,9 +6,11 @@
     "client",
     "server"
   ],
+  "main": "server/src/index.js",
   "scripts": {
     "dev": "concurrently -n server,client -c blue,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
     "build": "npm run build -w client",
+    "start": "node server/src/index.js",
     "db:up": "docker compose up -d mysql",
     "db:down": "docker compose down",
     "db:migrate": "npm run migrate -w server"
